@@ -1,0 +1,28 @@
+Fri Dec 18 08:25:16 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-40GB          Off |   00000000:00:04.0 Off |                    0 |
+| N/A   30C    P0             44W /  400W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+version: 1.2.0-dev (build 13455, commit 752103e95)
+built with GNU 13.3.0 for Linux x86_64
+752103e9522e2b61f4b71d76f96d0487a1cadb87
+-rw-r--r-- 1 root root 37037981248 Dec 18 08:20 models/NemoChonk-Nano-95B-A7B-Preview-IQ2_M.gguf
+-rw-r--r-- 1 root root 59897383776 Dec 18 08:23 models/NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf
+               total        used        free      shared  buff/cache   available
+Mem:              83           2           6           0          75          81
+Swap:              0           0           0

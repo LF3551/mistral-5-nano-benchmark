@@ -1,0 +1,179 @@
+{
+ "speed": [
+  {
+   "clients": 1,
+   "round": 0,
+   "prompt_tokens": 1726,
+   "short_outputs": 0,
+   "total_tok_s": 69.20113888861424,
+   "ttft_s": 1.1208269009994183,
+   "decode_tok_s": 81.39670680603169
+  },
+  {
+   "clients": 1,
+   "round": 1,
+   "prompt_tokens": 1696,
+   "short_outputs": 0,
+   "total_tok_s": 67.59700002359327,
+   "ttft_s": 1.1191160919997856,
+   "decode_tok_s": 79.16117608002429
+  },
+  {
+   "clients": 1,
+   "round": 2,
+   "prompt_tokens": 1677,
+   "short_outputs": 0,
+   "total_tok_s": 67.27787630901855,
+   "ttft_s": 1.1161368190005305,
+   "decode_tok_s": 78.68691093269223
+  },
+  {
+   "clients": 4,
+   "round": 0,
+   "prompt_tokens": 1699,
+   "short_outputs": 0,
+   "total_tok_s": 139.1783924513853,
+   "ttft_s": 4.414229199999681,
+   "decode_tok_s": 49.790023253623914
+  },
+  {
+   "clients": 4,
+   "round": 1,
+   "prompt_tokens": 1699,
+   "short_outputs": 0,
+   "total_tok_s": 136.9642994637866,
+   "ttft_s": 4.4707950465003705,
+   "decode_tok_s": 48.960635116149575
+  },
+  {
+   "clients": 4,
+   "round": 2,
+   "prompt_tokens": 1690,
+   "short_outputs": 0,
+   "total_tok_s": 135.45095251954734,
+   "ttft_s": 4.519453001999409,
+   "decode_tok_s": 48.40772087517499
+  },
+  {
+   "clients": 8,
+   "round": 0,
+   "prompt_tokens": 1693,
+   "short_outputs": 0,
+   "total_tok_s": 150.7473775770081,
+   "ttft_s": 9.44234263899989,
+   "decode_tok_s": 28.939739366766112
+  },
+  {
+   "clients": 8,
+   "round": 1,
+   "prompt_tokens": 1700,
+   "short_outputs": 0,
+   "total_tok_s": 148.10296003768315,
+   "ttft_s": 9.532766546999937,
+   "decode_tok_s": 28.32596194795978
+  },
+  {
+   "clients": 8,
+   "round": 2,
+   "prompt_tokens": 1695,
+   "short_outputs": 0,
+   "total_tok_s": 147.27410923450853,
+   "ttft_s": 9.706620411499898,
+   "decode_tok_s": 28.355451532451347
+  },
+  {
+   "clients": 16,
+   "round": 0,
+   "prompt_tokens": 1697,
+   "short_outputs": 0,
+   "total_tok_s": 167.03730752296457,
+   "ttft_s": 15.842234676000317,
+   "decode_tok_s": 15.5055491098535
+  },
+  {
+   "clients": 16,
+   "round": 1,
+   "prompt_tokens": 1701,
+   "short_outputs": 0,
+   "total_tok_s": 166.19866385172998,
+   "ttft_s": 15.699524579999434,
+   "decode_tok_s": 15.326670325225596
+  },
+  {
+   "clients": 16,
+   "round": 2,
+   "prompt_tokens": 1680,
+   "short_outputs": 0,
+   "total_tok_s": 166.2602288872284,
+   "ttft_s": 15.325020515000233,
+   "decode_tok_s": 15.156751415470685
+  },
+  {
+   "clients": 32,
+   "round": 0,
+   "prompt_tokens": 1685,
+   "short_outputs": 0,
+   "total_tok_s": 179.4207307361185,
+   "ttft_s": 26.510236089499813,
+   "decode_tok_s": 7.96129972847468
+  },
+  {
+   "clients": 32,
+   "round": 1,
+   "prompt_tokens": 1692,
+   "short_outputs": 0,
+   "total_tok_s": 178.47639090868464,
+   "ttft_s": 27.10832072700032,
+   "decode_tok_s": 7.974033399102565
+  },
+  {
+   "clients": 32,
+   "round": 2,
+   "prompt_tokens": 1684,
+   "short_outputs": 0,
+   "total_tok_s": 179.36862918923765,
+   "ttft_s": 27.056455770499724,
+   "decode_tok_s": 8.02391644941913
+  }
+ ],
+ "smoke": {
+  "text": "4",
+  "thinking_chars": 652,
+  "output_tokens": 183
+ },
+ "setup": {
+  "name": "iq2m",
+  "file": "NemoChonk-Nano-95B-A7B-Preview-IQ2_M.gguf",
+  "extra": [],
+  "only": [
+   "speed"
+  ]
+ },
+ "command": [
+  "llama.cpp/build/bin/llama-server",
+  "-m",
+  "models/NemoChonk-Nano-95B-A7B-Preview-IQ2_M.gguf",
+  "--alias",
+  "bench",
+  "--port",
+  "8000",
+  "-ngl",
+  "999",
+  "-fa",
+  "on",
+  "--jinja",
+  "-c",
+  "131072",
+  "-np",
+  "32",
+  "-kvu",
+  "--no-cache-prompt",
+  "--cache-ram",
+  "0"
+ ],
+ "ready_s": 14.036558151245117,
+ "vram_loaded_mib": 36734.0,
+ "ram_rss_mib": 5523.703125,
+ "vram_peak_mib": 36806.0,
+ "power_median_w": 196.13
+}

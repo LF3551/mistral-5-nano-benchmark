@@ -1,0 +1,90 @@
+{
+ "speed": [
+  {
+   "clients": 1,
+   "round": 0,
+   "prompt_tokens": 1726,
+   "short_outputs": 0,
+   "total_tok_s": 28.02382555369725,
+   "ttft_s": 1.983778429999802,
+   "decode_tok_s": 31.375892046321106
+  },
+  {
+   "clients": 4,
+   "round": 0,
+   "prompt_tokens": 1699,
+   "short_outputs": 0,
+   "total_tok_s": 34.67239920833228,
+   "ttft_s": 6.5712804794993644,
+   "decode_tok_s": 10.191835032843557
+  },
+  {
+   "clients": 8,
+   "round": 0,
+   "prompt_tokens": 1693,
+   "short_outputs": 0,
+   "total_tok_s": 42.01620150669364,
+   "ttft_s": 13.018879094500335,
+   "decode_tok_s": 6.0819562585845315
+  }
+ ],
+ "smoke": {
+  "text": "4",
+  "thinking_chars": 141,
+  "output_tokens": 37
+ },
+ "setup": {
+  "name": "mxfp4-hybrid-mtp",
+  "file": "NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+  "extra": [
+   "--moe-cache-fit",
+   "--spec-type",
+   "draft-mtp"
+  ],
+  "only": [
+   "speed"
+  ],
+  "override": {
+   "speed": {
+    "concurrency": [
+     1,
+     4,
+     8
+    ],
+    "rounds": 1,
+    "prompt_words": 1500,
+    "output_tokens": 512
+   }
+  }
+ },
+ "command": [
+  "llama.cpp/build/bin/llama-server",
+  "-m",
+  "models/NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+  "--alias",
+  "bench",
+  "--port",
+  "8000",
+  "-ngl",
+  "999",
+  "-fa",
+  "on",
+  "--jinja",
+  "-c",
+  "131072",
+  "-np",
+  "32",
+  "-kvu",
+  "--no-cache-prompt",
+  "--cache-ram",
+  "0",
+  "--moe-cache-fit",
+  "--spec-type",
+  "draft-mtp"
+ ],
+ "ready_s": 232.15826320648193,
+ "vram_loaded_mib": 39566.0,
+ "ram_rss_mib": 52660.0546875,
+ "vram_peak_mib": 39774.0,
+ "power_median_w": 119.81
+}

@@ -1,0 +1,106 @@
+{
+ "speed": [
+  {
+   "clients": 1,
+   "round": 0,
+   "prompt_tokens": 1726,
+   "short_outputs": 0,
+   "total_tok_s": 46.7864147339836,
+   "ttft_s": 1.811162389000856,
+   "decode_tok_s": 55.955939073275296
+  },
+  {
+   "clients": 4,
+   "round": 0,
+   "prompt_tokens": 1699,
+   "short_outputs": 0,
+   "total_tok_s": 105.19503601491029,
+   "ttft_s": 5.8255518754999684,
+   "decode_tok_s": 37.60096671987132
+  },
+  {
+   "clients": 8,
+   "round": 0,
+   "prompt_tokens": 1693,
+   "short_outputs": 0,
+   "total_tok_s": 113.29518683986957,
+   "ttft_s": 10.626251403999504,
+   "decode_tok_s": 20.15957108558262
+  },
+  {
+   "clients": 16,
+   "round": 0,
+   "prompt_tokens": 1697,
+   "short_outputs": 0,
+   "total_tok_s": 121.8979621153654,
+   "ttft_s": 17.789886832500088,
+   "decode_tok_s": 10.411468219952212
+  },
+  {
+   "clients": 32,
+   "round": 0,
+   "prompt_tokens": 1685,
+   "short_outputs": 0,
+   "total_tok_s": 141.75025609311945,
+   "ttft_s": 33.51011427000003,
+   "decode_tok_s": 6.2827124745329375
+  }
+ ],
+ "smoke": {
+  "text": "4",
+  "thinking_chars": 141,
+  "output_tokens": 37
+ },
+ "setup": {
+  "name": "mxfp4-hybrid",
+  "file": "NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+  "extra": [
+   "--moe-cache-fit"
+  ],
+  "only": [
+   "speed"
+  ],
+  "override": {
+   "speed": {
+    "concurrency": [
+     1,
+     4,
+     8,
+     16,
+     32
+    ],
+    "rounds": 1,
+    "prompt_words": 1500,
+    "output_tokens": 512
+   }
+  }
+ },
+ "command": [
+  "llama.cpp/build/bin/llama-server",
+  "-m",
+  "models/NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+  "--alias",
+  "bench",
+  "--port",
+  "8000",
+  "-ngl",
+  "999",
+  "-fa",
+  "on",
+  "--jinja",
+  "-c",
+  "131072",
+  "-np",
+  "32",
+  "-kvu",
+  "--no-cache-prompt",
+  "--cache-ram",
+  "0",
+  "--moe-cache-fit"
+ ],
+ "ready_s": 246.34823608398438,
+ "vram_loaded_mib": 39532.0,
+ "ram_rss_mib": 52046.62109375,
+ "vram_peak_mib": 39642.0,
+ "power_median_w": 164.11
+}

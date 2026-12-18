@@ -1,0 +1,134 @@
+{
+  "port": 8000,
+  "context": 131072,
+  "slots": 32,
+  "request": {
+    "reasoning_effort": "low"
+  },
+  "setups": [
+    {
+      "name": "iq2m",
+      "file": "NemoChonk-Nano-95B-A7B-Preview-IQ2_M.gguf",
+      "extra": [],
+      "only": [
+        "speed"
+      ]
+    },
+    {
+      "name": "iq2m-mtp",
+      "file": "NemoChonk-Nano-95B-A7B-Preview-IQ2_M.gguf",
+      "extra": [
+        "--spec-type",
+        "draft-mtp"
+      ],
+      "only": [
+        "speed"
+      ]
+    },
+    {
+      "name": "mxfp4-hybrid",
+      "file": "NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+      "extra": [
+        "--moe-cache-fit"
+      ],
+      "only": [
+        "speed"
+      ],
+      "override": {
+        "speed": {
+          "concurrency": [
+            1,
+            4,
+            8,
+            16,
+            32
+          ],
+          "rounds": 1,
+          "prompt_words": 1500,
+          "output_tokens": 512
+        }
+      }
+    },
+    {
+      "name": "iq2m-quality",
+      "file": "NemoChonk-Nano-95B-A7B-Preview-IQ2_M.gguf",
+      "extra": [],
+      "only": [
+        "quality"
+      ],
+      "override": {
+        "quality": {
+          "questions": 1000,
+          "block": 20,
+          "seed": 42,
+          "max_tokens": 2048,
+          "concurrency": 16,
+          "limit": 400
+        }
+      }
+    },
+    {
+      "name": "mxfp4-hybrid-mtp",
+      "file": "NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+      "extra": [
+        "--moe-cache-fit",
+        "--spec-type",
+        "draft-mtp"
+      ],
+      "only": [
+        "speed"
+      ],
+      "override": {
+        "speed": {
+          "concurrency": [
+            1,
+            4,
+            8
+          ],
+          "rounds": 1,
+          "prompt_words": 1500,
+          "output_tokens": 512
+        }
+      }
+    },
+    {
+      "name": "mxfp4-hybrid-quality",
+      "file": "NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+      "extra": [
+        "--moe-cache-fit"
+      ],
+      "only": [
+        "quality"
+      ],
+      "override": {
+        "quality": {
+          "questions": 1000,
+          "block": 20,
+          "seed": 42,
+          "max_tokens": 2048,
+          "concurrency": 16,
+          "limit": 400
+        }
+      }
+    }
+  ],
+  "speed": {
+    "concurrency": [
+      1,
+      4,
+      8,
+      16,
+      32
+    ],
+    "rounds": 3,
+    "prompt_words": 1500,
+    "output_tokens": 512
+  },
+  "quality": {
+    "questions": 1000,
+    "block": 20,
+    "seed": 42,
+    "max_tokens": 2048,
+    "concurrency": 16
+  }
+}
